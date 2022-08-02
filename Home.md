@@ -3,7 +3,7 @@ Welcome to the greenplum wiki!
 # Create Function Template
 
 ```SQL
-CREATE OR REPLACE FUNCTION nsps.populate_response() RETURNS VOID
+CREATE OR REPLACE FUNCTION <Schema>.myFunction() RETURNS VOID
 AS
 $BODY$
 
