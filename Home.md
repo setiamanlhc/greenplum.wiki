@@ -41,3 +41,32 @@ mytimestamp timestamp
 
 
 ```
+
+# User Access
+```sql
+select * from pg_class where relacl::varchar ilike '%jimmy%' and relname = '<tablename>'
+
+gpadmin=# create schema s1;
+CREATE SCHEMA
+gpadmin=# create table s1.t1(id int);
+NOTICE:  Table doesn't have 'DISTRIBUTED BY' clause -- Using column named 'id' as the Greenplum Database data distribution key for this table.
+HINT:  The 'DISTRIBUTED BY' clause determines the distribution of data. Make sure column(s) chosen are the optimal data distribution key to minimize skew.
+CREATE TABLE
+gpadmin=# \dp+ s1.t1;
+                          Access privileges
+ Schema | Name | Type  | Access privileges | Column access privileges 
+--------+------+-------+-------------------+--------------------------
+ s1     | t1   | table |                   | 
+(1 row)
+gpadmin=# grant select on s1.t1 to jimmy;
+GRANT
+gpadmin=# \dp+ s1.t1;
+                             Access privileges
+ Schema | Name | Type  |    Access privileges    | Column access privileges 
+--------+------+-------+-------------------------+--------------------------
+ s1     | t1   | table | gpadmin=arwdDxt/gpadmin+| 
+        |      |       | jimmy=r/gpadmin         | 
+(1 row)
+
+```
+
