@@ -44,6 +44,11 @@ mytimestamp timestamp
 
 # User Access
 ```sql
+--list user belong to which group
+
+\du+ <user>
+
+
 select * from pg_class where relacl::varchar ilike '%jimmy%' and relname = '<tablename>'
 
 gpadmin=# create schema s1;
