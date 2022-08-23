@@ -75,3 +75,7 @@ gpadmin=# \dp+ s1.t1;
 
 ```
 
+# Send All Query Result to file
+```sql
+\o <FileName>
+```
