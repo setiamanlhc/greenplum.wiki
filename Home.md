@@ -41,6 +41,20 @@ mytimestamp timestamp
 
 
 ```
+# Get all Metadata
+```sql
+---Schema only
+select distinct schema_name from information_schema.schemata s 
+
+--List of Tables and columns
+select t.table_schema "Schema"
+, t.table_type "Object"
+, t.table_name "Table Name"
+, c.column_name "Column"
+, c.data_type "Column Type"
+from information_schema.tables t, information_schema.columns c
+where t.table_name = c.table_name
+```
 
 # User Access
 ```sql
@@ -74,6 +88,11 @@ gpadmin=# \dp+ s1.t1;
 (1 row)
 
 ```
+## List all users with their group
+```sql
+\du+
+```
+
 
 # Send All Query Result to file
 ```sql
